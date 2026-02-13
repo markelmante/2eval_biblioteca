@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Devolver un Libro</h1>
+<a href="{{ url_for('libros.listar') }}">⬅ Volver al listado</a>
+<hr>
+
+<div style="max-width: 600px; background: #f9f9f9; padding: 20px; border-radius: 8px;">
+    {% if form.libro_id.choices %}
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight: bold; display: block; margin-bottom: 5px;">
+                {{ form.libro_id.label }}
+            </label>
+            {{ form.libro_id(style="width: 100%; padding: 8px;") }}
+
+            {% for error in form.libro_id.errors %}
+            <p role="alert" style="color: red; display: block; margin-top: 5px;">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            {{ form.submit(style="padding: 10px 20px; background: #dc3545; color: white; border: none; cursor:
+            pointer;") }}
+            <a href="{{ url_for('libros.listar') }}"
+                style="padding: 10px; text-decoration: none; color: #333;">Cancelar</a>
+        </div>
+    </form>
+    {% else %}
+    <div style="padding: 20px; text-align: center; color: #666;">
+        <p>¡Buenas noticias! No hay libros prestados pendientes de devolución.</p>
+        <a href="{{ url_for('libros.listar') }}">Volver al listado</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

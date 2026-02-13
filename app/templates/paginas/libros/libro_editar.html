@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Editar Libro{% endblock %}
+
+{% block content %}
+<h1>Editar Libro</h1>
+<p><strong>Editando:</strong> {{ libro.titulo }}</p>
+<a href="{{ url_for('libros.listar') }}">⬅ Volver al listado</a>
+<hr>
+
+{% include 'componentes/libro_form.html' %}
+
+{% endblock %}

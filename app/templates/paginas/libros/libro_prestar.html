@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Prestar un Libro</h1>
+<a href="{{ url_for('libros.listar') }}">⬅ Volver al listado</a>
+<hr>
+
+<div style="max-width: 600px; background: #f9f9f9; padding: 20px; border-radius: 8px;">
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold;">{{ form.libro_id.label }}</label><br>
+            {{ form.libro_id(style="width: 100%; padding: 8px;") }}
+            {% for error in form.libro_id.errors %}
+            <p role="alert" style="color: red; font-size: 0.9em; margin-top: 5px;">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold;">{{ form.socio_id.label }}</label><br>
+            {{ form.socio_id(style="width: 100%; padding: 8px;") }}
+            {% for error in form.socio_id.errors %}
+            <p role="alert" style="color: red; font-size: 0.9em; margin-top: 5px;">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div style="margin-top: 20px;">
+            {{ form.submit(style="padding: 10px 20px; cursor: pointer; background-color: #007bff; color: white; border:
+            none;") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

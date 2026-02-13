@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Gestión de Libros</h1>
+
+<div style="background: #f4f4f4; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+    <form method="POST" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        {{ form.hidden_tag() }}
+        <strong>{{ form.criterio.label }}:</strong>
+        {{ form.criterio(placeholder="Título o Autor...", style="padding: 5px; flex-grow: 1;") }}
+        <button type="submit" style="padding: 5px 15px; cursor: pointer;">Buscar</button>
+        <a href="{{ url_for('libros.listar') }}" style="font-size: 0.8em;">Ver todos</a>
+    </form>
+</div>
+
+<table border="1" style="width:100%; border-collapse: collapse; text-align: left;">
+    <thead style="background-color: #eee;">
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for libro in libros %}
+        <tr>
+            <td>{{ libro.titulo }}</td>
+            <td>{{ libro.autor }}</td>
+            <td>
+                {% if libro.socio_id %}
+                <span style="color: red; font-weight: bold;">Prestado (a {{ libro.socio.nombre }})</span>
+                {% else %}
+                <span style="color: green;">Disponible</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('libros.detalle', id=libro.id) }}">Editar</a>
+                |
+                <form action="{{ url_for('libros.eliminar', id=libro.id) }}" method="POST" style="display:inline;"
+                    onsubmit="return confirm('¿Seguro que quieres borrar el libro {{ libro.titulo }}?');">
+
+                    {% if libro.socio_id %}
+                    <button type="button" disabled
+                        style="color: grey; border:none; background:none; cursor: not-allowed;"
+                        title="No se puede borrar, está prestado">❌</button>
+                    {% else %}
+                    <button type="submit" style="color: red; border:none; background:none; cursor: pointer;">❌</button>
+                    {% endif %}
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4" style="text-align: center;">No se han encontrado libros.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div style="margin-top: 20px;">
+    <button onclick="location.href='{{ url_for('libros.crear') }}'">+ Añadir Nuevo Libro</button>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div style="margin-bottom: 15px;">
+        <label for="{{ form.titulo.id }}" style="font-weight: bold;">{{ form.titulo.label }}</label>
+        {{ form.titulo(style="width: 100%; padding: 5px;") }}
+        {% for error in form.titulo.errors %}
+        <p role="alert" style="color: red; font-size: 0.9em; margin-top: 5px;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label for="{{ form.autor.id }}" style="font-weight: bold;">{{ form.autor.label }}</label>
+        {{ form.autor(style="width: 100%; padding: 5px;") }}
+        {% for error in form.autor.errors %}
+        <p role="alert" style="color: red; font-size: 0.9em; margin-top: 5px;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label for="{{ form.anio.id }}" style="font-weight: bold;">{{ form.anio.label }}</label>
+        {{ form.anio(style="width: 100%; padding: 5px;") }}
+        {% for error in form.anio.errors %}
+        <p role="alert" style="color: red; font-size: 0.9em; margin-top: 5px;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label for="{{ form.categoria.id }}" style="font-weight: bold;">{{ form.categoria.label }}</label>
+        {{ form.categoria(style="width: 100%; padding: 5px;") }}
+        {% for error in form.categoria.errors %}
+        <p role="alert" style="color: red; font-size: 0.9em; margin-top: 5px;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 20px;">
+        {{ form.submit(style="padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor:
+        pointer;") }}
+    </div>
+</form>

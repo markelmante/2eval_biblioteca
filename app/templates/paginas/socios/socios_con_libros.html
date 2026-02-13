@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Socios con Libros Prestados</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Libro Prestado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for socio in socios %}
+        <tr>
+            <td>{{ socio.nombre }}</td>
+            <td>
+                {% for libro in socio.libros %}
+                <span class="badge bg-info text-dark">{{ libro.titulo }}</span>
+                {% endfor %}
+            </td>
+            <td>
+                <form action="{{ url_for('libros.devolver') }}" method="GET" style="display:inline;">
+                    <button class="btn btn-sm btn-warning">Gestionar Devolución</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

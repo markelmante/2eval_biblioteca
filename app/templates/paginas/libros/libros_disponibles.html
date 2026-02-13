@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Libros Disponibles</h1>
+
+<p>Estos son los libros que están esperando lector:</p>
+
+<table border="1" style="width:100%; border-collapse: collapse; text-align: left;">
+    <thead style="background-color: #d4edda;">
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for libro in libros %}
+        <tr>
+            <td>{{ libro.titulo }}</td>
+            <td>{{ libro.autor }}</td>
+            <td>{{ libro.categoria }}</td>
+            <td>
+                <a href="{{ url_for('libros.detalle', id=libro.id) }}">Editar</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">¡Vaya! No quedan libros disponibles. Todos están prestados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+<a href="{{ url_for('libros.listar') }}">⬅ Volver al listado completo</a>
+
+{% endblock %}
